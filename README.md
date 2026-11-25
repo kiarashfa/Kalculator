@@ -18,9 +18,11 @@ It solves equations, draws graphs, does derivatives and integrals, and converts 
 
 Under the hood, it is built with React and Vite. It has its own editor and expression parser, so math is edited the way it looks on paper, with math.js doing the evaluation, and everything runs in your browser.
 
-## License
+## License and credits
 
 The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
+
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ---
 
