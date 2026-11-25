@@ -27,24 +27,28 @@ const cabs = (a) => Math.hypot(a.re, a.im);
 // if f is not well-approximated by a real polynomial of degree ≤ maxDeg.
 export function extractPolyCoeffs(f, { maxDeg = 10, R = 4, tol = 1e-6 } = {}) {
   const N = maxDeg + 1;
-  const xs = [], ys = [];
+  const xs = [],
+    ys = [];
   for (let k = 0; k < N; k++) {
     const x = R * Math.cos(((k + 0.5) * Math.PI) / N); // Chebyshev nodes (distinct, well-conditioned)
     const y = f(x);
     if (y === null || y === undefined || !isFinite(y)) return null;
-    xs.push(x); ys.push(y);
+    xs.push(x);
+    ys.push(y);
   }
   // Newton divided differences → Newton-form coefficients a[]
   const a = ys.slice();
   for (let j = 1; j < N; j++)
-    for (let i = N - 1; i >= j; i--)
-      a[i] = (a[i] - a[i - 1]) / (xs[i] - xs[i - j]);
+    for (let i = N - 1; i >= j; i--) a[i] = (a[i] - a[i - 1]) / (xs[i] - xs[i - j]);
   // Newton form → monomial coefficients
   let poly = [a[0]];
   let prod = [1];
   for (let k = 1; k < N; k++) {
     const np = new Array(prod.length + 1).fill(0);
-    for (let i = 0; i < prod.length; i++) { np[i] += -xs[k - 1] * prod[i]; np[i + 1] += prod[i]; }
+    for (let i = 0; i < prod.length; i++) {
+      np[i] += -xs[k - 1] * prod[i];
+      np[i + 1] += prod[i];
+    }
     prod = np;
     for (let i = 0; i < prod.length; i++) poly[i] = (poly[i] || 0) + a[k] * prod[i];
   }
@@ -103,12 +107,19 @@ function clusterRoots(roots) {
   const out = [];
   for (let i = 0; i < roots.length; i++) {
     if (used[i]) continue;
-    let sumRe = roots[i].re, sumIm = roots[i].im, mult = 1;
+    let sumRe = roots[i].re,
+      sumIm = roots[i].im,
+      mult = 1;
     used[i] = true;
     for (let j = i + 1; j < roots.length; j++) {
       if (used[j]) continue;
       const dist = Math.hypot(roots[i].re - roots[j].re, roots[i].im - roots[j].im);
-      if (dist < 1e-3 * (1 + cabs(roots[i]))) { used[j] = true; sumRe += roots[j].re; sumIm += roots[j].im; mult++; }
+      if (dist < 1e-3 * (1 + cabs(roots[i]))) {
+        used[j] = true;
+        sumRe += roots[j].re;
+        sumIm += roots[j].im;
+        mult++;
+      }
     }
     out.push({ re: sumRe / mult, im: sumIm / mult, mult });
   }
@@ -123,16 +134,17 @@ export function solvePolyCoeffs(coeffs) {
   while (c.length > 1 && Math.abs(c[c.length - 1]) <= 1e-9 * maxC) c.pop(); // trim leading zeros
   const deg = c.length - 1;
   if (deg <= 0) {
-    return Math.abs(c[0]) <= 1e-9 * maxC ? { kind: "all", roots: [] } : { kind: "none", roots: [] };
+    return Math.abs(c[0]) <= 1e-9 * maxC ? { kind: 'all', roots: [] } : { kind: 'none', roots: [] };
   }
   const roots = clusterRoots(durandKerner(c));
   // order: real roots ascending first, then complex by (re, im)
   roots.sort((p, q) => {
-    const pr = Math.abs(p.im) < 1e-7, qr = Math.abs(q.im) < 1e-7;
+    const pr = Math.abs(p.im) < 1e-7,
+      qr = Math.abs(q.im) < 1e-7;
     if (pr !== qr) return pr ? -1 : 1;
     return p.re - q.re || p.im - q.im;
   });
-  return { kind: "roots", roots };
+  return { kind: 'roots', roots };
 }
 
 // ── general (non-polynomial) root finding ───────────────────────────────────
@@ -145,7 +157,12 @@ function bisect(f, a, b, tol) {
     const fm = f(m);
     if (fm === null || !isFinite(fm)) return null;
     if (fm === 0 || 0.5 * (b - a) < tol) return m;
-    if (fa < 0 === fm < 0) { a = m; fa = fm; } else { b = m; }
+    if (fa < 0 === fm < 0) {
+      a = m;
+      fa = fm;
+    } else {
+      b = m;
+    }
   }
   return 0.5 * (a + b);
 }
@@ -158,7 +175,8 @@ function bisect(f, a, b, tol) {
 export function bracketRoots(f, { xMin = -100, xMax = 100, samples = 8000, tol = 1e-10 } = {}) {
   const dx = (xMax - xMin) / samples;
   const found = [];
-  let prevX = xMin, prevY = f(xMin);
+  let prevX = xMin,
+    prevY = f(xMin);
   for (let i = 1; i <= samples; i++) {
     const x = xMin + i * dx;
     const y = f(x);
@@ -169,7 +187,8 @@ export function bracketRoots(f, { xMin = -100, xMax = 100, samples = 8000, tol =
         if (fr !== null && isFinite(fr) && Math.abs(fr) < 1e-6) found.push(r);
       }
     }
-    prevX = x; prevY = y;
+    prevX = x;
+    prevY = y;
   }
   found.sort((a, b) => a - b);
   const out = [];
@@ -191,23 +210,24 @@ export function looksPeriodic(roots, cvTol = 0.04) {
 
 // ── formatting ──────────────────────────────────────────────────────────────
 function numStr(v) {
-  if (Math.abs(v) < 1e-12) return "0";
+  if (Math.abs(v) < 1e-12) return '0';
   const rnd = Math.round(v);
   if (Math.abs(v - rnd) < 1e-9 * (1 + Math.abs(v))) return String(rnd);
   return String(+v.toFixed(6));
 }
 
 export function formatRoot(r) {
-  const re = r.re, im = r.im;
+  const re = r.re,
+    im = r.im;
   let s;
   if (Math.abs(im) < 1e-7 * (1 + Math.abs(re))) {
     s = numStr(re);
   } else if (Math.abs(re) < 1e-7 * (1 + Math.abs(im))) {
     const mag = numStr(Math.abs(im));
-    s = `${im < 0 ? "-" : ""}${mag === "1" ? "" : mag}i`;
+    s = `${im < 0 ? '-' : ''}${mag === '1' ? '' : mag}i`;
   } else {
     const mag = numStr(Math.abs(im));
-    s = `${numStr(re)} ${im < 0 ? "-" : "+"} ${mag === "1" ? "" : mag}i`;
+    s = `${numStr(re)} ${im < 0 ? '-' : '+'} ${mag === '1' ? '' : mag}i`;
   }
   return r.mult > 1 ? `${s} (×${r.mult})` : s;
 }

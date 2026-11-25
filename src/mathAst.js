@@ -11,40 +11,63 @@
 // ═══════════════════════════════════════════════════════════════════════════
 
 let _nid = 0;
-export function nid() { return ++_nid; }
+export function nid() {
+  return ++_nid;
+}
 
-export function mkSeq(ch) { return { id: nid(), type: "seq", children: ch || [] }; }
-export function mkChar(v) { return { id: nid(), type: "char", value: v }; }
-export function mkFrac(n, d) { return { id: nid(), type: "frac", num: n || mkSeq(), den: d || mkSeq() }; }
-export function mkSup(e) { return { id: nid(), type: "sup", exp: e || mkSeq() }; }
-export function mkSqrt(r) { return { id: nid(), type: "sqrt", rad: r || mkSeq() }; }
-export function mkFunc(name, a) { return { id: nid(), type: "func", name, arg: a || mkSeq() }; }
-export function mkParen(c) { return { id: nid(), type: "paren", inner: c || mkSeq() }; }
+export function mkSeq(ch) {
+  return { id: nid(), type: 'seq', children: ch || [] };
+}
+export function mkChar(v) {
+  return { id: nid(), type: 'char', value: v };
+}
+export function mkFrac(n, d) {
+  return { id: nid(), type: 'frac', num: n || mkSeq(), den: d || mkSeq() };
+}
+export function mkSup(e) {
+  return { id: nid(), type: 'sup', exp: e || mkSeq() };
+}
+export function mkSqrt(r) {
+  return { id: nid(), type: 'sqrt', rad: r || mkSeq() };
+}
+export function mkFunc(name, a) {
+  return { id: nid(), type: 'func', name, arg: a || mkSeq() };
+}
+export function mkParen(c) {
+  return { id: nid(), type: 'paren', inner: c || mkSeq() };
+}
 
 // AST → flat expression string
 export function toExpr(n) {
-  if (!n) return "";
+  if (!n) return '';
   switch (n.type) {
-    case "char": return n.value;
-    case "seq": {
-      let out = "";
+    case 'char':
+      return n.value;
+    case 'seq': {
+      let out = '';
       for (const c of n.children) {
         const s = toExpr(c);
         // math.js rejects a number right after ")" (2³4 → "2^(3)4", (1+2)3):
         // make the implied product explicit.
-        if (out.endsWith(")") && /^[0-9.]/.test(s)) out += "*";
+        if (out.endsWith(')') && /^[0-9.]/.test(s)) out += '*';
         out += s;
       }
       return out;
     }
-    case "frac": return `((${toExpr(n.num)})/(${toExpr(n.den)}))`;
+    case 'frac':
+      return `((${toExpr(n.num)})/(${toExpr(n.den)}))`;
     // Every structure serializes self-delimited, so "^(e)" binds to exactly the
     // preceding node: 12^(3), sin(x)^(2), ((1)/(2))^(3), (1+2)^(2) all parse right.
-    case "sup": return `^(${toExpr(n.exp)})`;
-    case "sqrt": return `sqrt(${toExpr(n.rad)})`;
-    case "func": return `${n.name}(${toExpr(n.arg)})`;
-    case "paren": return `(${toExpr(n.inner)})`;
-    default: return "";
+    case 'sup':
+      return `^(${toExpr(n.exp)})`;
+    case 'sqrt':
+      return `sqrt(${toExpr(n.rad)})`;
+    case 'func':
+      return `${n.name}(${toExpr(n.arg)})`;
+    case 'paren':
+      return `(${toExpr(n.inner)})`;
+    default:
+      return '';
   }
 }
 
@@ -52,62 +75,142 @@ export function toExpr(n) {
 // typing its name followed by "(". It is also the evaluator's allowlist (see
 // toMathjs), so a new function must be added here AND in mathInstance.js.
 export const FUNC_NAMES = [
-  "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "tanh", "log", "ln", "log2", "abs", "exp", "cbrt",
-  "cot", "sec", "coth", "sech", "acot", "asec", "asinh", "acosh", "atanh", "acoth", "asech", // extended trig / hyperbolic
-  "gcd", "lcm", "min", "max", "nCr", "nPr", "mod", "logb",            // multi-arg (commas in the single arg seq)
-  "mean", "median", "std", "variance", "sum", "mode",                 // statistics (variadic; mode → array result)
-  "floor", "ceil", "round",                                           // rounding (typed by name)
+  'sin',
+  'cos',
+  'tan',
+  'asin',
+  'acos',
+  'atan',
+  'sinh',
+  'cosh',
+  'tanh',
+  'log',
+  'ln',
+  'log2',
+  'abs',
+  'exp',
+  'cbrt',
+  'cot',
+  'sec',
+  'coth',
+  'sech',
+  'acot',
+  'asec',
+  'asinh',
+  'acosh',
+  'atanh',
+  'acoth',
+  'asech', // extended trig / hyperbolic
+  'gcd',
+  'lcm',
+  'min',
+  'max',
+  'nCr',
+  'nPr',
+  'mod',
+  'logb', // multi-arg (commas in the single arg seq)
+  'mean',
+  'median',
+  'std',
+  'variance',
+  'sum',
+  'mode', // statistics (variadic; mode → array result)
+  'floor',
+  'ceil',
+  'round', // rounding (typed by name)
 ];
 
 // AST → human-readable linear text (chips, copy): 2/3 not ((2)/(3)), × − ÷ glyphs.
 // It is also the clipboard format: parseText (mathParse.js) reads it back into
 // the same structure, so copy → paste keeps fractions, powers and roots.
-const TEXT_GLYPH = { "*": "×", "-": "−", ans: "Ans" };
+const TEXT_GLYPH = { '*': '×', '-': '−', ans: 'Ans' };
 export function toText(n) {
-  if (!n) return "";
+  if (!n) return '';
   // parenthesize a slot unless it is a plain number (2.5) or one self-delimited
   // node — a lone fraction still needs them: √(1/2), 2^(1/2), (1/2)/3
-  const plain = (seq) => seq.children.every((c) => c.type === "char" && /^[0-9.]$/.test(c.value))
-    || (seq.children.length === 1 && seq.children[0].type !== "frac");
+  const plain = (seq) =>
+    seq.children.every((c) => c.type === 'char' && /^[0-9.]$/.test(c.value)) ||
+    (seq.children.length === 1 && seq.children[0].type !== 'frac');
   const group = (seq) => (plain(seq) ? toText(seq) : `(${toText(seq)})`);
   switch (n.type) {
-    case "char": return TEXT_GLYPH[n.value] ?? n.value;
-    case "seq": return n.children.map(toText).join("");
-    case "frac": return `${group(n.num)}/${group(n.den)}`;
-    case "sup": return `^${group(n.exp)}`;
-    case "sqrt": return `√${group(n.rad)}`;
-    case "func": return `${n.name}(${toText(n.arg)})`;
-    case "paren": return `(${toText(n.inner)})`;
-    default: return "";
+    case 'char':
+      return TEXT_GLYPH[n.value] ?? n.value;
+    case 'seq':
+      return n.children.map(toText).join('');
+    case 'frac':
+      return `${group(n.num)}/${group(n.den)}`;
+    case 'sup':
+      return `^${group(n.exp)}`;
+    case 'sqrt':
+      return `√${group(n.rad)}`;
+    case 'func':
+      return `${n.name}(${toText(n.arg)})`;
+    case 'paren':
+      return `(${toText(n.inner)})`;
+    default:
+      return '';
   }
 }
 
 // AST → LaTeX (context menu "Copy as LaTeX").
-const LATEX_FN = new Set(["sin", "cos", "tan", "sinh", "cosh", "tanh", "cot", "sec", "coth", "ln", "log", "exp", "gcd", "min", "max", "arcsin", "arccos", "arctan"]);
-const LATEX_ARC = { asin: "arcsin", acos: "arccos", atan: "arctan" };
-const LATEX_CHAR = { "*": "\\times ", "/": "\\div ", "π": "\\pi ", ans: "\\mathrm{Ans}", "%": "\\%", E: "\\mathrm{E}" };
+const LATEX_FN = new Set([
+  'sin',
+  'cos',
+  'tan',
+  'sinh',
+  'cosh',
+  'tanh',
+  'cot',
+  'sec',
+  'coth',
+  'ln',
+  'log',
+  'exp',
+  'gcd',
+  'min',
+  'max',
+  'arcsin',
+  'arccos',
+  'arctan',
+]);
+const LATEX_ARC = { asin: 'arcsin', acos: 'arccos', atan: 'arctan' };
+const LATEX_CHAR = {
+  '*': '\\times ',
+  '/': '\\div ',
+  π: '\\pi ',
+  ans: '\\mathrm{Ans}',
+  '%': '\\%',
+  E: '\\mathrm{E}',
+};
 export function toLatex(n) {
-  if (!n) return "";
-  const b = (seq) => "{" + toLatex(seq) + "}";
-  const fenced = (open, body, close) => "\\left" + open + body + "\\right" + close;
+  if (!n) return '';
+  const b = (seq) => '{' + toLatex(seq) + '}';
+  const fenced = (open, body, close) => '\\left' + open + body + '\\right' + close;
   switch (n.type) {
-    case "char": return LATEX_CHAR[n.value] ?? n.value;
-    case "seq": return n.children.map(toLatex).join("").trim();
-    case "frac": return "\\frac" + b(n.num) + b(n.den);
-    case "sup": return "^" + b(n.exp);
-    case "sqrt": return "\\sqrt" + b(n.rad);
-    case "paren": return fenced("(", toLatex(n.inner), ")");
-    case "func": {
+    case 'char':
+      return LATEX_CHAR[n.value] ?? n.value;
+    case 'seq':
+      return n.children.map(toLatex).join('').trim();
+    case 'frac':
+      return '\\frac' + b(n.num) + b(n.den);
+    case 'sup':
+      return '^' + b(n.exp);
+    case 'sqrt':
+      return '\\sqrt' + b(n.rad);
+    case 'paren':
+      return fenced('(', toLatex(n.inner), ')');
+    case 'func': {
       const arg = toLatex(n.arg);
-      if (n.name === "cbrt") return "\\sqrt[3]{" + arg + "}";
-      if (n.name === "abs") return fenced("|", arg, "|");
-      if (n.name === "exp") return "e^{" + arg + "}";
-      if (n.name === "log2") return "\\log_2" + fenced("(", arg, ")");
+      if (n.name === 'cbrt') return '\\sqrt[3]{' + arg + '}';
+      if (n.name === 'abs') return fenced('|', arg, '|');
+      if (n.name === 'exp') return 'e^{' + arg + '}';
+      if (n.name === 'log2') return '\\log_2' + fenced('(', arg, ')');
       const name = LATEX_ARC[n.name] ?? n.name;
-      const head = LATEX_FN.has(name) ? "\\" + name : "\\operatorname{" + name + "}";
-      return head + fenced("(", arg, ")");
+      const head = LATEX_FN.has(name) ? '\\' + name : '\\operatorname{' + name + '}';
+      return head + fenced('(', arg, ')');
     }
-    default: return "";
+    default:
+      return '';
   }
 }
 
@@ -115,10 +218,12 @@ export function toLatex(n) {
 // The app follows calculator convention: log = base 10, ln = natural. math.js
 // uses log = natural, log10 = base 10. (log2 / sqrt / cbrt / trig all match.)
 const MATHJS_FN_MAP = {
-  ln: "log", log: "log10",
-  nCr: "combinations", nPr: "permutations", // multi-arg combinatorics
-  logb: "log", // log(x, base): math.js `log` is base-aware with 2 args (single-arg `log` → log10 above)
-  E: "e", // the "E" key: scientific notation in a number literal (1.5E3 stays intact); a lone E → Euler's number
+  ln: 'log',
+  log: 'log10',
+  nCr: 'combinations',
+  nPr: 'permutations', // multi-arg combinatorics
+  logb: 'log', // log(x, base): math.js `log` is base-aware with 2 args (single-arg `log` → log10 above)
+  E: 'e', // the "E" key: scientific notation in a number literal (1.5E3 stays intact); a lone E → Euler's number
 };
 
 // Translate a flat toExpr() string (app dialect) into a math.js expression:
@@ -140,38 +245,67 @@ const MATHJS_FN_MAP = {
 // a syntax error. The exponent of a number literal (1E3, 2e5) is not a name.
 const ALLOWED_NAMES = new Set([
   ...FUNC_NAMES.map((f) => MATHJS_FN_MAP[f] ?? f),
-  "sqrt", "pi", "e", "i", "x", "ans", "A", "B", "C", "D", "M",
+  'sqrt',
+  'pi',
+  'e',
+  'i',
+  'x',
+  'ans',
+  'A',
+  'B',
+  'C',
+  'D',
+  'M',
 ]);
 export function toMathjs(expr) {
-  if (!expr) return "";
+  if (!expr) return '';
   return expr
-    .replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-") // normalize pretty glyphs (defense-in-depth)
-    .replace(/%/g, "*(1/100)")
-    .replace(/π/g, "pi")
+    .replace(/×/g, '*')
+    .replace(/÷/g, '/')
+    .replace(/−/g, '-') // normalize pretty glyphs (defense-in-depth)
+    .replace(/%/g, '*(1/100)')
+    .replace(/π/g, 'pi')
     .replace(/[A-Za-z][A-Za-z0-9]*/g, (w, at, src) => {
-      if (/^[eE]\d+$/.test(w) && /[0-9.]/.test(src[at - 1] ?? "")) return w; // 1E3 / 2e5
+      if (/^[eE]\d+$/.test(w) && /[0-9.]/.test(src[at - 1] ?? '')) return w; // 1E3 / 2e5
       const name = MATHJS_FN_MAP[w] ?? w;
-      return ALLOWED_NAMES.has(name) ? name : "@"; // "@" → math.js syntax error
+      return ALLOWED_NAMES.has(name) ? name : '@'; // "@" → math.js syntax error
     });
 }
 
 // Find seq by id
 export function findSeq(node, id) {
   if (!node) return null;
-  if (node.id === id && node.type === "seq") return node;
+  if (node.id === id && node.type === 'seq') return node;
   switch (node.type) {
-    case "seq": for (const c of node.children) { const r = findSeq(c, id); if (r) return r; } return null;
-    case "frac": return findSeq(node.num, id) || findSeq(node.den, id);
-    case "sup": return findSeq(node.exp, id);
-    case "sqrt": return findSeq(node.rad, id);
-    case "func": return findSeq(node.arg, id);
-    case "paren": return findSeq(node.inner, id);
-    default: return null;
+    case 'seq':
+      for (const c of node.children) {
+        const r = findSeq(c, id);
+        if (r) return r;
+      }
+      return null;
+    case 'frac':
+      return findSeq(node.num, id) || findSeq(node.den, id);
+    case 'sup':
+      return findSeq(node.exp, id);
+    case 'sqrt':
+      return findSeq(node.rad, id);
+    case 'func':
+      return findSeq(node.arg, id);
+    case 'paren':
+      return findSeq(node.inner, id);
+    default:
+      return null;
   }
 }
 
 // Slot (child-seq) names for each structural node type, in reading order.
-export const NODE_SLOTS = { frac: ["num", "den"], sup: ["exp"], sqrt: ["rad"], func: ["arg"], paren: ["inner"] };
+export const NODE_SLOTS = {
+  frac: ['num', 'den'],
+  sup: ['exp'],
+  sqrt: ['rad'],
+  func: ['arg'],
+  paren: ['inner'],
+};
 
 // The slot seqs of a structural node, in reading order ([] for a char).
 export function slotsOf(node) {
@@ -184,7 +318,7 @@ export function slotsOf(node) {
 export function cloneTree(node) {
   if (!node) return node;
   const copy = { ...node, id: nid() };
-  if (node.type === "seq") copy.children = node.children.map(cloneTree);
+  if (node.type === 'seq') copy.children = node.children.map(cloneTree);
   for (const s of NODE_SLOTS[node.type] || []) copy[s] = cloneTree(node[s]);
   return copy;
 }
@@ -200,7 +334,8 @@ export function findParentOf(root, seqId) {
       const slots = NODE_SLOTS[child.type];
       if (!slots) continue; // plain char
       for (const slot of slots)
-        if (child[slot].id === seqId) return { parentSeq: seq, structIdx: i, structNode: child, slotName: slot };
+        if (child[slot].id === seqId)
+          return { parentSeq: seq, structIdx: i, structNode: child, slotName: slot };
       for (const slot of slots) {
         const found = search(child[slot]);
         if (found) return found;
@@ -209,16 +344,16 @@ export function findParentOf(root, seqId) {
     return null;
   }
   if (root.id === seqId) return null; // root has no parent
-  return root.type === "seq" ? search(root) : null;
+  return root.type === 'seq' ? search(root) : null;
 }
 
 // Is this node a char that forms part of a numeric literal (digits / decimal)?
 function isNumericChar(node) {
-  return node && node.type === "char" && /[0-9.]/.test(node.value);
+  return node && node.type === 'char' && /[0-9.]/.test(node.value);
 }
 // Is this node a binary/relational operator char (i.e. NOT an operand)?
 export function isOperatorChar(node) {
-  return node && node.type === "char" && "+-*/^%=×÷−".includes(node.value);
+  return node && node.type === 'char' && '+-*/^%=×÷−'.includes(node.value);
 }
 
 // Extract the single operand immediately preceding `pos` in `seq`, removing it
@@ -233,7 +368,7 @@ export function isOperatorChar(node) {
 export function extractPrecedingOperand(seq, pos) {
   if (pos <= 0) return { nodes: [], start: pos };
   let start = pos;
-  while (start > 0 && seq.children[start - 1].type === "sup") start--;
+  while (start > 0 && seq.children[start - 1].type === 'sup') start--;
   const prev = seq.children[start - 1];
   if (prev && !isOperatorChar(prev)) {
     start--;

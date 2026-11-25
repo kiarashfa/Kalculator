@@ -3,21 +3,69 @@
 // first online visit, the app shell + hashed assets are cached, so it launches
 // and works fully offline. Cross-origin requests (e.g. Google Fonts) are not
 // cached; the webfonts are self-hosted, so they are cached with the app assets.
-const CACHE = "kalculator-v3";
+const CACHE = 'kalculator-v3';
 
 // UI icons are small self-hosted SVGs; precache them so panels opened for the
 // first time while offline (help, about, documents) still show their icons.
 // Keep in sync with public/icons/ui/.
 const ICONS = [
-  "backspace", "angle", "bulb", "camera", "check", "close", "cloud", "code", "coffee", "copy", "cut", "dots", "duplicate", "edit", "eraser", "file", "file-plus", "folder", "github", "globe", "graph", "hand", "heart", "info", "key", "keyboard", "left", "logout", "mail", "pages", "paste", "paypal", "plus", "redo", "refresh", "right", "save", "select", "shield", "sliders", "trash", "undo", "up", "user"
+  'backspace',
+  'angle',
+  'bulb',
+  'camera',
+  'check',
+  'close',
+  'cloud',
+  'code',
+  'coffee',
+  'copy',
+  'cut',
+  'dots',
+  'duplicate',
+  'edit',
+  'eraser',
+  'file',
+  'file-plus',
+  'folder',
+  'github',
+  'globe',
+  'graph',
+  'hand',
+  'heart',
+  'info',
+  'key',
+  'keyboard',
+  'left',
+  'logout',
+  'mail',
+  'pages',
+  'paste',
+  'paypal',
+  'plus',
+  'redo',
+  'refresh',
+  'right',
+  'save',
+  'select',
+  'shield',
+  'sliders',
+  'trash',
+  'undo',
+  'up',
+  'user',
 ].map((n) => `icons/ui/${n}.svg`);
 
-self.addEventListener("install", (event) => {
+self.addEventListener('install', (event) => {
   self.skipWaiting();
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ICONS)).catch(() => {}));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.addAll(ICONS))
+      .catch(() => {}),
+  );
 });
 
-self.addEventListener("activate", (event) => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
@@ -27,10 +75,10 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener('fetch', (event) => {
   const req = event.request;
-  if (req.method !== "GET" || !req.url.startsWith(self.location.origin)) return; // let the network handle it
-  if (new URL(req.url).searchParams.has("code")) return; // Dropbox sign in answer: one time, never cached
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) return; // let the network handle it
+  if (new URL(req.url).searchParams.has('code')) return; // Dropbox sign in answer: one time, never cached
   event.respondWith(
     (async () => {
       const cache = await caches.open(CACHE);
@@ -43,7 +91,7 @@ self.addEventListener("fetch", (event) => {
         .catch(() => null);
       // serve cache immediately if present (revalidating in the background),
       // otherwise wait for the network; fall back to a cached navigation when offline.
-      return cached || (await network) || (await cache.match("./")) || Response.error();
+      return cached || (await network) || (await cache.match('./')) || Response.error();
     })(),
   );
 });

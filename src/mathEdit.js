@@ -8,10 +8,20 @@
 // denominator), so ← / → visit every position you can see exactly once.
 // ═══════════════════════════════════════════════════════════════════════════
 import {
-  mkSeq, mkChar, mkFrac, mkSup, mkSqrt, mkFunc, mkParen,
-  findSeq, findParentOf, extractPrecedingOperand, slotsOf, isOperatorChar,
-} from "./mathAst.js";
-import { parseText } from "./mathParse.js";
+  mkSeq,
+  mkChar,
+  mkFrac,
+  mkSup,
+  mkSqrt,
+  mkFunc,
+  mkParen,
+  findSeq,
+  findParentOf,
+  extractPrecedingOperand,
+  slotsOf,
+  isOperatorChar,
+} from './mathAst.js';
+import { parseText } from './mathParse.js';
 
 const at = (seq, pos) => ({ seqId: seq.id, pos });
 const isEmptyNode = (n) => slotsOf(n).every((s) => s.children.length === 0);
@@ -35,12 +45,16 @@ export function moveLeft(root, cur) {
   const { seq, pos } = locate(root, cur);
   if (pos > 0) {
     const slots = slotsOf(seq.children[pos - 1]);
-    if (slots.length) { const s = slots[slots.length - 1]; return at(s, s.children.length); }
+    if (slots.length) {
+      const s = slots[slots.length - 1];
+      return at(s, s.children.length);
+    }
     return at(seq, pos - 1);
   }
   const up = findParentOf(root, seq.id);
   if (!up) return at(seq, pos);
-  const slots = slotsOf(up.structNode), k = slots.indexOf(seq);
+  const slots = slotsOf(up.structNode),
+    k = slots.indexOf(seq);
   if (k > 0) return at(slots[k - 1], slots[k - 1].children.length);
   return at(up.parentSeq, up.structIdx);
 }
@@ -54,7 +68,8 @@ export function moveRight(root, cur) {
   }
   const up = findParentOf(root, seq.id);
   if (!up) return at(seq, pos);
-  const slots = slotsOf(up.structNode), k = slots.indexOf(seq);
+  const slots = slotsOf(up.structNode),
+    k = slots.indexOf(seq);
   if (k < slots.length - 1) return at(slots[k + 1], 0);
   return at(up.parentSeq, up.structIdx + 1);
 }
@@ -64,15 +79,22 @@ export function moveRight(root, cur) {
 // uses ↑ for history recall).
 export function moveUp(root, cur) {
   const { seq, pos } = locate(root, cur);
-  const prev = seq.children[pos - 1], next = seq.children[pos];
-  if (next?.type === "sup") return at(next.exp, 0);
-  if (prev?.type === "sup") return at(prev.exp, prev.exp.children.length);
-  if (prev?.type === "frac") return at(prev.num, prev.num.children.length);
-  if (next?.type === "frac") return at(next.num, 0);
+  const prev = seq.children[pos - 1],
+    next = seq.children[pos];
+  if (next?.type === 'sup') return at(next.exp, 0);
+  if (prev?.type === 'sup') return at(prev.exp, prev.exp.children.length);
+  if (prev?.type === 'frac') return at(prev.num, prev.num.children.length);
+  if (next?.type === 'frac') return at(next.num, 0);
   for (const up of ancestors(root, seq)) {
-    if (up.structNode.type === "frac" && up.slotName === "den") {
-      const num = up.structNode.num, direct = up.structNode.den === seq;
-      return at(num, direct && pos < seq.children.length ? Math.min(pos, num.children.length) : num.children.length);
+    if (up.structNode.type === 'frac' && up.slotName === 'den') {
+      const num = up.structNode.num,
+        direct = up.structNode.den === seq;
+      return at(
+        num,
+        direct && pos < seq.children.length
+          ? Math.min(pos, num.children.length)
+          : num.children.length,
+      );
     }
   }
   return null;
@@ -82,15 +104,22 @@ export function moveUp(root, cur) {
 // denominator, or out of an exponent. Returns null when there is nothing below.
 export function moveDown(root, cur) {
   const { seq, pos } = locate(root, cur);
-  const prev = seq.children[pos - 1], next = seq.children[pos];
-  if (prev?.type === "frac") return at(prev.den, prev.den.children.length);
-  if (next?.type === "frac") return at(next.den, 0);
+  const prev = seq.children[pos - 1],
+    next = seq.children[pos];
+  if (prev?.type === 'frac') return at(prev.den, prev.den.children.length);
+  if (next?.type === 'frac') return at(next.den, 0);
   for (const up of ancestors(root, seq)) {
     const t = up.structNode.type;
-    if (t === "sup") return at(up.parentSeq, up.structIdx + 1);
-    if (t === "frac" && up.slotName === "num") {
-      const den = up.structNode.den, direct = up.structNode.num === seq;
-      return at(den, direct && pos < seq.children.length ? Math.min(pos, den.children.length) : den.children.length);
+    if (t === 'sup') return at(up.parentSeq, up.structIdx + 1);
+    if (t === 'frac' && up.slotName === 'num') {
+      const den = up.structNode.den,
+        direct = up.structNode.num === seq;
+      return at(
+        den,
+        direct && pos < seq.children.length
+          ? Math.min(pos, den.children.length)
+          : den.children.length,
+      );
     }
   }
   return null;
@@ -115,7 +144,7 @@ export function exitRight(root, cur) {
 
 // ")" — close the nearest enclosing ( ), function or root, so sin(1/2) types
 // linearly; with none of those around, just leave the innermost structure.
-const CLOSABLE = new Set(["paren", "func", "sqrt"]);
+const CLOSABLE = new Set(['paren', 'func', 'sqrt']);
 export function closeParen(root, cur) {
   const { seq } = locate(root, cur);
   for (const up of ancestors(root, seq)) {
@@ -128,13 +157,16 @@ export function closeParen(root, cur) {
 // Typing one of these at the end of a non-empty exponent leaves it first, so
 // x^2+1 types naturally (MathQuill/Desmos behaviour). An empty exponent keeps
 // them, so e^-x still works.
-const BREAKS_OUT_OF_EXP = new Set(["+", "-", "="]);
+const BREAKS_OUT_OF_EXP = new Set(['+', '-', '=']);
 
 export function insertChar(root, cur, ch) {
   let { seq, pos } = locate(root, cur);
   if (BREAKS_OUT_OF_EXP.has(ch) && pos === seq.children.length && pos > 0) {
     const up = findParentOf(root, seq.id);
-    if (up && up.structNode.type === "sup") { seq = up.parentSeq; pos = up.structIdx + 1; }
+    if (up && up.structNode.type === 'sup') {
+      seq = up.parentSeq;
+      pos = up.structIdx + 1;
+    }
   }
   seq.children.splice(pos, 0, mkChar(ch));
   return at(seq, pos + 1);
@@ -143,10 +175,11 @@ export function insertChar(root, cur, ch) {
 // Keyboard typing: like insertChar, plus "pi" → π.
 export function typeChar(root, cur, ch) {
   const next = insertChar(root, cur, ch);
-  if (ch === "i") {
-    const seq = findSeq(root, next.seqId), p = next.pos;
-    if (seq.children[p - 2]?.value === "p") {
-      seq.children.splice(p - 2, 2, mkChar("π"));
+  if (ch === 'i') {
+    const seq = findSeq(root, next.seqId),
+      p = next.pos;
+    if (seq.children[p - 2]?.value === 'p') {
+      seq.children.splice(p - 2, 2, mkChar('π'));
       return at(seq, p - 1);
     }
   }
@@ -170,7 +203,8 @@ export function insertText(root, cur, text) {
 // unwrapped, since the fraction bar already groups — (a+b)/ gives a+b over ▢.
 function takeOperandForFraction(seq, pos) {
   const { nodes, start } = extractPrecedingOperand(seq, pos);
-  if (nodes.length === 1 && nodes[0].type === "paren") return { nodes: nodes[0].inner.children, start };
+  if (nodes.length === 1 && nodes[0].type === 'paren')
+    return { nodes: nodes[0].inner.children, start };
   return { nodes, start };
 }
 
@@ -178,15 +212,16 @@ function takeOperandForFraction(seq, pos) {
 // before the caret as its numerator (so 1+2 ÷ gives 1+2/▢, not (1+2)/▢).
 export function insertStruct(root, cur, type, fnName) {
   const { seq, pos } = locate(root, cur);
-  if (type === "frac") {
+  if (type === 'frac') {
     const { nodes, start } = takeOperandForFraction(seq, pos);
     const frac = mkFrac(mkSeq(nodes), mkSeq());
     seq.children.splice(start, 0, frac);
     return nodes.length ? at(frac.den, 0) : at(frac.num, 0);
   }
-  if (type === "sup") return insertExponent(root, cur, null);
+  if (type === 'sup') return insertExponent(root, cur, null);
   const slot = mkSeq();
-  const node = type === "sqrt" ? mkSqrt(slot) : type === "func" ? mkFunc(fnName, slot) : mkParen(slot);
+  const node =
+    type === 'sqrt' ? mkSqrt(slot) : type === 'func' ? mkFunc(fnName, slot) : mkParen(slot);
   seq.children.splice(pos, 0, node);
   return at(slot, 0);
 }
@@ -199,13 +234,14 @@ export function insertStruct(root, cur, type, fnName) {
 export function insertExponent(root, cur, preset) {
   const { seq, pos } = locate(root, cur);
   const prev = seq.children[pos - 1];
-  if (!preset && prev?.type === "sup") return at(prev.exp, prev.exp.children.length);
-  let p = pos, baseSlot = null;
+  if (!preset && prev?.type === 'sup') return at(prev.exp, prev.exp.children.length);
+  let p = pos,
+    baseSlot = null;
   if (!prev || isOperatorChar(prev)) {
     const base = mkParen();
     seq.children.splice(p++, 0, base);
     baseSlot = base.inner;
-  } else if (prev.type === "sup") {
+  } else if (prev.type === 'sup') {
     const { nodes, start } = extractPrecedingOperand(seq, pos);
     seq.children.splice(start, 0, mkParen(mkSeq(nodes)));
     p = start + 1;
@@ -220,7 +256,7 @@ export function insertExponent(root, cur, preset) {
 export function insertReciprocal(root, cur) {
   const { seq, pos } = locate(root, cur);
   const { nodes, start } = takeOperandForFraction(seq, pos);
-  const frac = mkFrac(mkSeq([mkChar("1")]), mkSeq(nodes));
+  const frac = mkFrac(mkSeq([mkChar('1')]), mkSeq(nodes));
   seq.children.splice(start, 0, frac);
   return nodes.length ? at(seq, start + 1) : at(frac.den, 0);
 }
@@ -230,22 +266,30 @@ export function insertReciprocal(root, cur) {
 export function openParen(root, cur, funcNames) {
   const { seq, pos } = locate(root, cur);
   let i = pos;
-  while (i > 0 && seq.children[i - 1].type === "char" && /^[A-Za-z0-9]$/.test(seq.children[i - 1].value)) i--;
-  const word = seq.children.slice(i, pos).map((c) => c.value).join("");
+  while (
+    i > 0 &&
+    seq.children[i - 1].type === 'char' &&
+    /^[A-Za-z0-9]$/.test(seq.children[i - 1].value)
+  )
+    i--;
+  const word = seq.children
+    .slice(i, pos)
+    .map((c) => c.value)
+    .join('');
   for (let k = 0; k < word.length; k++) {
     const name = word.slice(k); // longest suffix first: "asin" beats "sin"
-    if (name === "sqrt" || funcNames.includes(name)) {
+    if (name === 'sqrt' || funcNames.includes(name)) {
       seq.children.splice(i + k, name.length);
-      return insertStruct(root, at(seq, i + k), name === "sqrt" ? "sqrt" : "func", name);
+      return insertStruct(root, at(seq, i + k), name === 'sqrt' ? 'sqrt' : 'func', name);
     }
   }
-  return insertStruct(root, at(seq, pos), "paren");
+  return insertStruct(root, at(seq, pos), 'paren');
 }
 
 // Wrap the whole expression in a function (suggestion chips: "sin(…)").
 export function wrapAll(root, name) {
   const arg = mkSeq(root.children.splice(0));
-  root.children.push(name === "sqrt" ? mkSqrt(arg) : mkFunc(name, arg));
+  root.children.push(name === 'sqrt' ? mkSqrt(arg) : mkFunc(name, arg));
   return endOf(root);
 }
 
@@ -261,15 +305,22 @@ export function backspace(root, cur) {
   if (pos > 0) {
     const prev = seq.children[pos - 1];
     const slots = slotsOf(prev);
-    if (!slots.length || isEmptyNode(prev)) { seq.children.splice(pos - 1, 1); return at(seq, pos - 1); }
+    if (!slots.length || isEmptyNode(prev)) {
+      seq.children.splice(pos - 1, 1);
+      return at(seq, pos - 1);
+    }
     const last = slots[slots.length - 1];
     return at(last, last.children.length);
   }
   const up = findParentOf(root, seq.id);
   if (!up) return at(seq, pos);
   const { structNode: node, parentSeq: parent, structIdx: idx } = up;
-  if (isEmptyNode(node)) { parent.children.splice(idx, 1); return at(parent, idx); }
-  const slots = slotsOf(node), k = slots.indexOf(seq);
+  if (isEmptyNode(node)) {
+    parent.children.splice(idx, 1);
+    return at(parent, idx);
+  }
+  const slots = slotsOf(node),
+    k = slots.indexOf(seq);
   if (k > 0) {
     if (seq.children.length === 0) {
       const kept = slots.slice(0, k).flatMap((s) => s.children);
@@ -291,19 +342,25 @@ export function deleteForward(root, cur) {
   if (pos < seq.children.length) {
     const next = seq.children[pos];
     const slots = slotsOf(next);
-    if (!slots.length || isEmptyNode(next)) { seq.children.splice(pos, 1); return at(seq, pos); }
+    if (!slots.length || isEmptyNode(next)) {
+      seq.children.splice(pos, 1);
+      return at(seq, pos);
+    }
     return at(slots[0], 0);
   }
   const up = findParentOf(root, seq.id);
   if (!up) return at(seq, pos);
-  if (isEmptyNode(up.structNode)) { up.parentSeq.children.splice(up.structIdx, 1); return at(up.parentSeq, up.structIdx); }
+  if (isEmptyNode(up.structNode)) {
+    up.parentSeq.children.splice(up.structIdx, 1);
+    return at(up.parentSeq, up.structIdx);
+  }
   return moveRight(root, cur);
 }
 
 // ─── Queries ────────────────────────────────────────────────────────────────
 // The innermost function / root / ( ) / fraction around the caret — the
 // sub-expression whose value the suggestion strip shows ("ln(5) = 1.609438").
-const SUBEXPR = new Set(["func", "sqrt", "paren", "frac"]);
+const SUBEXPR = new Set(['func', 'sqrt', 'paren', 'frac']);
 export function enclosingNode(root, cur) {
   const { seq } = locate(root, cur);
   for (const up of ancestors(root, seq)) if (SUBEXPR.has(up.structNode.type)) return up.structNode;
@@ -318,16 +375,19 @@ export function enclosingNode(root, cur) {
 function pathOf(root, cur) {
   const { seq, pos } = locate(root, cur);
   const path = [{ seq, lo: pos, hi: pos }];
-  for (const up of ancestors(root, seq)) path.push({ seq: up.parentSeq, lo: up.structIdx, hi: up.structIdx + 1 });
+  for (const up of ancestors(root, seq))
+    path.push({ seq: up.parentSeq, lo: up.structIdx, hi: up.structIdx + 1 });
   return path;
 }
 export function selectionRange(root, anchor, focus) {
   if (!anchor || !focus) return null;
-  const pa = pathOf(root, anchor), pf = pathOf(root, focus);
+  const pa = pathOf(root, anchor),
+    pf = pathOf(root, focus);
   for (const a of pa) {
     const f = pf.find((x) => x.seq === a.seq);
     if (!f) continue;
-    const start = Math.min(a.lo, f.lo), end = Math.max(a.hi, f.hi);
+    const start = Math.min(a.lo, f.lo),
+      end = Math.max(a.hi, f.hi);
     return end > start ? { seqId: a.seq.id, start, end } : null;
   }
   return null;
@@ -361,22 +421,34 @@ export function wrapRange(root, r, kind, arg) {
   const seq = findSeq(root, r.seqId);
   if (!seq) return endOf(root);
   const nodes = seq.children.splice(r.start, r.end - r.start);
-  const bare = nodes.length === 1 && nodes[0].type === "paren" ? nodes[0].inner.children : nodes;
-  const put = (...n) => { seq.children.splice(r.start, 0, ...n); return r.start + n.length; };
+  const bare = nodes.length === 1 && nodes[0].type === 'paren' ? nodes[0].inner.children : nodes;
+  const put = (...n) => {
+    seq.children.splice(r.start, 0, ...n);
+    return r.start + n.length;
+  };
   switch (kind) {
-    case "paren": return at(seq, put(mkParen(mkSeq(nodes))));
-    case "sqrt": return at(seq, put(mkSqrt(mkSeq(bare))));
-    case "func": return at(seq, put(mkFunc(arg, mkSeq(bare))));
-    case "recip": return at(seq, put(mkFrac(mkSeq([mkChar("1")]), mkSeq(bare))));
-    case "frac": { const f = mkFrac(mkSeq(bare), mkSeq()); put(f); return at(f.den, 0); }
-    case "pow": {
-      const single = nodes.length === 1 && !isOperatorChar(nodes[0]) && nodes[0].type !== "sup";
-      const number = nodes.every((n) => n.type === "char" && /^[0-9.]$/.test(n.value));
+    case 'paren':
+      return at(seq, put(mkParen(mkSeq(nodes))));
+    case 'sqrt':
+      return at(seq, put(mkSqrt(mkSeq(bare))));
+    case 'func':
+      return at(seq, put(mkFunc(arg, mkSeq(bare))));
+    case 'recip':
+      return at(seq, put(mkFrac(mkSeq([mkChar('1')]), mkSeq(bare))));
+    case 'frac': {
+      const f = mkFrac(mkSeq(bare), mkSeq());
+      put(f);
+      return at(f.den, 0);
+    }
+    case 'pow': {
+      const single = nodes.length === 1 && !isOperatorChar(nodes[0]) && nodes[0].type !== 'sup';
+      const number = nodes.every((n) => n.type === 'char' && /^[0-9.]$/.test(n.value));
       const base = single || number ? nodes : [mkParen(mkSeq(nodes))];
       const exp = mkSeq(arg ? [...arg].map(mkChar) : []);
       const end = put(...base, mkSup(exp));
       return arg ? at(seq, end) : at(exp, 0);
     }
-    default: return at(seq, put(...nodes));
+    default:
+      return at(seq, put(...nodes));
   }
 }

@@ -6,7 +6,10 @@
 // f'(a) via the 4th-order 5-point central stencil, with a central-difference
 // fallback when the wider stencil hits an undefined point.
 export function derivative(f, a, h = 1e-4) {
-  const fm2 = f(a - 2 * h), fm1 = f(a - h), fp1 = f(a + h), fp2 = f(a + 2 * h);
+  const fm2 = f(a - 2 * h),
+    fm1 = f(a - h),
+    fp1 = f(a + h),
+    fp2 = f(a + 2 * h);
   const ok = (v) => v !== null && Number.isFinite(v);
   if (ok(fm2) && ok(fm1) && ok(fp1) && ok(fp2)) {
     return (-fp2 + 8 * fp1 - 8 * fm1 + fm2) / (12 * h);
@@ -19,8 +22,13 @@ export function derivative(f, a, h = 1e-4) {
 export function integrate(f, a, b, n = 1000) {
   if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
   if (a === b) return 0;
-  let lo = a, hi = b, sign = 1;
-  if (lo > hi) { [lo, hi] = [hi, lo]; sign = -1; }
+  let lo = a,
+    hi = b,
+    sign = 1;
+  if (lo > hi) {
+    [lo, hi] = [hi, lo];
+    sign = -1;
+  }
   if (n % 2) n += 1;
   const h = (hi - lo) / n;
   let sum = 0;

@@ -5,9 +5,9 @@
      Inter (variable wght + opsz) — the MATH DISPLAY. One font for digits,
        letters and operators so "tan(9)" reads as one line; the opsz axis gives
        the tighter "Display" cut automatically at large sizes. */
-@import "@fontsource/dm-mono/400.css";
-@import "@fontsource/dm-mono/500.css";
-@import "@fontsource/space-grotesk/400.css";
-@import "@fontsource/space-grotesk/600.css";
-@import "@fontsource/space-grotesk/700.css";
-@import "@fontsource-variable/inter/opsz.css";
+@import '@fontsource/dm-mono/400.css';
+@import '@fontsource/dm-mono/500.css';
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/600.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource-variable/inter/opsz.css';

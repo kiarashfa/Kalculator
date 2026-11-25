@@ -5,13 +5,21 @@
 // Parse a string written in `base` (2/8/10/16) into a BigInt, or null if the
 // string contains a digit invalid for that base.
 export function parseInBase(str, base) {
-  if (typeof str !== "string") return null;
-  let s = str.trim().replace(/\s+/g, "");
+  if (typeof str !== 'string') return null;
+  let s = str.trim().replace(/\s+/g, '');
   let neg = false;
-  if (s[0] === "-") { neg = true; s = s.slice(1); }
-  if (s[0] === "+") s = s.slice(1);
+  if (s[0] === '-') {
+    neg = true;
+    s = s.slice(1);
+  }
+  if (s[0] === '+') s = s.slice(1);
   // tolerate conventional prefixes (0x / 0b / 0o) when they match the base
-  if ((base === 16 && /^0x/i.test(s)) || (base === 2 && /^0b/i.test(s)) || (base === 8 && /^0o/i.test(s))) s = s.slice(2);
+  if (
+    (base === 16 && /^0x/i.test(s)) ||
+    (base === 2 && /^0b/i.test(s)) ||
+    (base === 8 && /^0o/i.test(s))
+  )
+    s = s.slice(2);
   if (!s.length) return null;
   const B = BigInt(base);
   let n = 0n;
@@ -27,7 +35,7 @@ export function parseInBase(str, base) {
 export function formatBases(n) {
   const neg = n < 0n;
   const a = neg ? -n : n;
-  const sign = neg ? "-" : "";
+  const sign = neg ? '-' : '';
   return {
     dec: sign + a.toString(10),
     hex: sign + a.toString(16).toUpperCase(),

@@ -5,16 +5,16 @@
 // cloud connection. All of it lives in this browser's localStorage only; the
 // profile itself and the documents are in IndexedDB (docStore.js).
 // ═══════════════════════════════════════════════════════════════════════════
-import { cleanProfile } from "./workspace.js";
+import { cleanProfile } from './workspace.js';
 
-export const PROFILE_KEY = "kalculator.profile";
-export const CHANGED_KEY = "kalculator.changed";
-export const CLOUD_KEY = "kalculator.cloud";
+export const PROFILE_KEY = 'kalculator.profile';
+export const CHANGED_KEY = 'kalculator.changed';
+export const CLOUD_KEY = 'kalculator.cloud';
 /** Fired on window in this tab; other tabs see the localStorage write as a `storage` event. */
-export const CHANGED_EVENT = "kalculator:changed";
-export const CLOUD_EVENT = "kalculator:cloud";
+export const CHANGED_EVENT = 'kalculator:changed';
+export const CLOUD_EVENT = 'kalculator:cloud';
 
-export const PROVIDERS = { google: "Google Drive", dropbox: "Dropbox" };
+export const PROVIDERS = { google: 'Google Drive', dropbox: 'Dropbox' };
 
 export function readJson(key) {
   try {
@@ -34,7 +34,13 @@ export function writeJson(key, value) {
   }
 }
 
-const fire = (name) => { try { dispatchEvent(new CustomEvent(name)); } catch { /* not in a browser */ } };
+const fire = (name) => {
+  try {
+    dispatchEvent(new CustomEvent(name));
+  } catch {
+    /* not in a browser */
+  }
+};
 
 export const profileMirror = () => cleanProfile(readJson(PROFILE_KEY));
 export function writeProfileMirror(profile) {
@@ -67,7 +73,7 @@ export const changedAt = () => Number(readJson(CHANGED_KEY)) || 0;
  */
 export function cloudState() {
   const s = readJson(CLOUD_KEY);
-  return s && typeof s === "object" && s.provider in PROVIDERS ? s : null;
+  return s && typeof s === 'object' && s.provider in PROVIDERS ? s : null;
 }
 
 /** True when this browser holds changes that are not in the cloud save yet. */
@@ -76,19 +82,21 @@ export const unsaved = (s = cloudState()) => !!s && changedAt() > (s.savedAt || 
 /** "saved", "pending" (changes waiting), "auth" (needs a click), or null without a cloud. */
 export function cloudDot(s = cloudState()) {
   if (!s) return null;
-  if (s.problem === "auth") return "auth";
-  return unsaved(s) || s.problem === "error" ? "pending" : "saved";
+  if (s.problem === 'auth') return 'auth';
+  return unsaved(s) || s.problem === 'error' ? 'pending' : 'saved';
 }
 
 /** Calls `fn` whenever the profile, the documents or the cloud state change, here or in another tab. */
 export function onLocalChange(fn) {
-  const onStorage = (e) => { if (e.key === null || [PROFILE_KEY, CHANGED_KEY, CLOUD_KEY].includes(e.key)) fn(); };
+  const onStorage = (e) => {
+    if (e.key === null || [PROFILE_KEY, CHANGED_KEY, CLOUD_KEY].includes(e.key)) fn();
+  };
   addEventListener(CHANGED_EVENT, fn);
   addEventListener(CLOUD_EVENT, fn);
-  addEventListener("storage", onStorage);
+  addEventListener('storage', onStorage);
   return () => {
     removeEventListener(CHANGED_EVENT, fn);
     removeEventListener(CLOUD_EVENT, fn);
-    removeEventListener("storage", onStorage);
+    removeEventListener('storage', onStorage);
   };
 }

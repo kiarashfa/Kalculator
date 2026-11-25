@@ -3,12 +3,12 @@
 // inlined into the bundle; the service worker caches them for offline use.
 const BASE = `${import.meta.env.BASE_URL}icons/ui/`;
 
-export default function Icon({ name, size = 16, className = "", label }) {
+export default function Icon({ name, size = 16, className = '', label }) {
   return (
     <span
       className={`ic ${className}`}
-      style={{ "--ic": `url("${BASE}${name}.svg")`, width: size, height: size }}
-      role={label ? "img" : undefined}
+      style={{ '--ic': `url("${BASE}${name}.svg")`, width: size, height: size }}
+      role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     />
