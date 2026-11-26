@@ -15,7 +15,8 @@ const DEV_PORT = 4321;
 
 // The privacy policy as plain HTML for <noscript>, from the same text the app shows
 // (src/privacy.js), so a reader that does not run scripts (a crawler, a reviewer)
-// finds the policy at /Kalculator/#privacy too.
+// finds the policy at /Kalculator/#privacy too. Without scripts analytics never loads, so
+// the Cookie settings button is plain text there.
 const esc = (s) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const inline = (p) =>
@@ -23,14 +24,18 @@ const inline = (p) =>
     ? esc(p)
     : p
         .map((x) =>
-          typeof x === 'string' ? esc(x) : `<a href="${esc(x.href)}">${esc(x.text)}</a>`,
+          typeof x === 'string' || x.consent
+            ? esc(x.text ?? x)
+            : `<a href="${esc(x.href)}">${esc(x.text)}</a>`,
         )
         .join('');
 const PRIVACY_HTML =
   '<main id="privacy" style="max-width:640px;margin:0 auto;padding:24px;color:#eceef4;font:15px/1.6 system-ui,sans-serif">' +
   '<h1>Kalculator privacy policy</h1>' +
   PRIVACY.map(
-    (s) => `<h2>${esc(s.title)}</h2>${s.text.map((p) => `<p>${inline(p)}</p>`).join('')}`,
+    (s) =>
+      `<h2${s.id ? ` id="${esc(s.id)}"` : ''}>${esc(s.title)}</h2>` +
+      s.text.map((p) => `<p>${inline(p)}</p>`).join(''),
   ).join('') +
   '</main>';
 

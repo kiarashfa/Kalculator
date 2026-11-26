@@ -251,6 +251,9 @@ export default function ProfileSheet({ onClose, onFile, onSignOut, onPrivacy, to
           A profile adds your name and picture. You can save it to a file or to the cloud later.{' '}
           <button className="k-link" onClick={onPrivacy}>
             Privacy
+          </button>{' '}
+          <button type="button" className="k-link" data-consent-open>
+            Cookie settings
           </button>
         </p>
         {filePicker}
@@ -416,10 +419,15 @@ export default function ProfileSheet({ onClose, onFile, onSignOut, onPrivacy, to
           <Icon name="logout" size={14} />
           Sign out
         </button>
-        <button className="k-link" onClick={onPrivacy}>
-          <Icon name="shield" size={13} />
-          Privacy
-        </button>
+        <span className="k-acct-links">
+          <button className="k-link" onClick={onPrivacy}>
+            <Icon name="shield" size={13} />
+            Privacy
+          </button>
+          <button type="button" className="k-link" data-consent-open>
+            Cookie settings
+          </button>
+        </span>
       </section>
       {filePicker}
     </Sheet>

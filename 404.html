@@ -8,10 +8,9 @@
     <meta name="theme-color" content="#0a0a0f" />
     <!-- GitHub Pages serves this for a miss at any depth, so URLs here are
          root-relative (built from the deploy base) rather than relative to the
-         requested path — correct at any depth, and portable to a custom domain. -->
+         requested path (correct at any depth, and portable to a custom domain). -->
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%icons/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="%BASE_URL%icons/favicon.ico" />
-    <script async src="%BASE_URL%analytics.js"></script>
     <style>
       * {
         margin: 0;
@@ -54,13 +53,13 @@
         color: #eee;
         margin-bottom: 10px;
       }
-      p {
+      .wrap p {
         font-size: 13px;
         line-height: 1.6;
         color: #777;
         margin-bottom: 28px;
       }
-      a {
+      .wrap a {
         display: inline-block;
         text-decoration: none;
         color: #fff;
@@ -69,6 +68,18 @@
         padding: 11px 26px;
         font-size: 14px;
         font-weight: 600;
+      }
+      .legal {
+        display: block;
+        margin: 22px auto 0;
+        border: 0;
+        background: none;
+        color: #777;
+        font: inherit;
+        font-size: 12px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
       }
     </style>
   </head>
@@ -79,6 +90,9 @@
       <h1>This one doesn't add up.</h1>
       <p>There's no page at that address. It may have moved, or the link may have a typo in it.</p>
       <a href="%BASE_URL%">Back to Kalculator</a>
+      <button type="button" class="legal" data-consent-open>Cookie settings</button>
     </div>
+    <div id="consent"></div>
+    <script type="module" src="/src/notFound.jsx"></script>
   </body>
 </html>

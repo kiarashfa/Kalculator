@@ -122,6 +122,10 @@
   color: var(--accent);
   text-underline-offset: 3px;
 }
+.k-privacy .k-link {
+  display: inline;
+  font: inherit;
+}
 .k-privacy {
   display: grid;
   gap: 16px;
@@ -227,6 +231,11 @@
   justify-content: space-between;
   padding-top: 14px;
   border-top: 1px solid var(--line);
+}
+.k-acct-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 .k-acct-row {
   display: flex;

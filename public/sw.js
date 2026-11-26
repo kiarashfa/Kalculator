@@ -1,9 +1,11 @@
-// Kalculator service worker — runtime caching for offline use.
+// Kalculator service worker: runtime caching for offline use.
 // Strategy: stale-while-revalidate for same-origin GET requests. After the
 // first online visit, the app shell + hashed assets are cached, so it launches
-// and works fully offline. Cross-origin requests (e.g. Google Fonts) are not
-// cached; the webfonts are self-hosted, so they are cached with the app assets.
-const CACHE = 'kalculator-v3';
+// and works fully offline. Cross-origin requests (e.g. Google Fonts, Google
+// Analytics) are never cached; the webfonts are self-hosted, so they are cached
+// with the app assets. Bump the version when a cached file is removed from the
+// app, so the old copy is dropped from every browser.
+const CACHE = 'kalculator-v4';
 
 // UI icons are small self-hosted SVGs; precache them so panels opened for the
 // first time while offline (help, about, documents) still show their icons.

@@ -5,7 +5,9 @@
 // <noscript> block, so a crawler or reviewer that does not run scripts reads
 // the same words. Plain data only (no imports), so Node can load it.
 //
-// Paragraphs are strings, or arrays mixing strings and { href, text } links.
+// Paragraphs are strings, or arrays mixing strings, { href, text } links and
+// { text, consent: true }, a button that reopens the cookie bar. A section may
+// carry an id so other pages can link to it.
 // House style: no dashes in visible text. There is deliberately no "last
 // updated" date: it would be one more thing to keep true.
 // ═══════════════════════════════════════════════════════════════════════════
@@ -25,19 +27,19 @@ export const PRIVACY = [
     ],
   },
   {
-    title: 'Google Drive and Dropbox',
+    id: 'cloud-save',
+    title: 'Cloud save',
     text: [
-      'Cloud save is optional. Kalculator keeps one file in a private app folder in your own Google Drive or Dropbox, and it cannot see anything else there. It also reads the name and email of the account you connect, only to show who is connected. Everything goes directly between your browser and Google or Dropbox, never through us.',
       [
-        "Kalculator's use and transfer of information received from Google APIs adheres to the ",
+        'Cloud save is optional. If you connect Google Drive or Dropbox, Kalculator keeps one file in a private app folder of your own account, straight from your browser and never through a server of ours. It sees nothing else there, and you can disconnect at any time. Use of information received from Google APIs follows the ',
         {
           href: 'https://developers.google.com/terms/api-services-user-data-policy',
           text: 'Google API Services User Data Policy',
         },
-        ', including the Limited Use requirements. The information is used only to save and load your own file, and is never shared or used for advertising.',
+        ', including the Limited Use requirements.',
       ],
       [
-        "To disconnect, choose Disconnect in your profile. To delete the file, remove Kalculator's data in ",
+        "It also reads the name and email of the account you connect, only to show who is connected. To disconnect, choose Disconnect in your profile. To delete the file, remove Kalculator's data in ",
         { href: 'https://myaccount.google.com/connections', text: 'your Google account' },
         ' or its folder in Dropbox. Signing out removes everything from this browser.',
       ],
@@ -46,11 +48,21 @@ export const PRIVACY = [
   {
     title: 'Analytics',
     text: [
-      'Google Analytics counts visits, such as the page, rough location and browser type. It never receives your calculations, documents or profile.',
+      [
+        'If you accept analytics in the cookie bar, Google Analytics counts visits to this site: the page, which part of the world you visit from and your browser type. It never receives your calculations, documents and profile, and if you decline it is not loaded at all. One answer covers every project on kiarashfa.github.io. You can change it at any time: ',
+        { text: 'Cookie settings', consent: true },
+        '.',
+      ],
     ],
   },
   {
     title: 'Contact',
-    text: [`Questions? Write to ${PRIVACY_CONTACT}.`],
+    text: [
+      [
+        'Questions about privacy? Open an issue on ',
+        { href: 'https://github.com/kiarashfa/Kalculator/issues', text: 'GitHub' },
+        ` or write to ${PRIVACY_CONTACT}.`,
+      ],
+    ],
   },
 ];

@@ -198,12 +198,17 @@ function Keys() {
   );
 }
 
-// Inline links inside a privacy paragraph: a string, or an array of strings and { href, text }.
+// Inline links inside a privacy paragraph: a string, or an array of strings, { href, text }
+// and { text, consent: true } (the button that reopens the cookie bar).
 export function Inline({ parts }) {
   if (typeof parts === 'string') return parts;
   return parts.map((p, i) =>
     typeof p === 'string' ? (
       p
+    ) : p.consent ? (
+      <button key={i} type="button" className="k-link" data-consent-open>
+        {p.text}
+      </button>
     ) : (
       <a key={i} href={p.href} target="_blank" rel="noopener noreferrer">
         {p.text}
@@ -216,7 +221,7 @@ function Privacy() {
   return (
     <div className="k-privacy">
       {PRIVACY.map((sec) => (
-        <section key={sec.title}>
+        <section key={sec.title} id={sec.id}>
           <h3 className="k-eyebrow">{sec.title}</h3>
           {sec.text.map((para, i) => (
             <p key={i} className="k-about-text">
@@ -245,6 +250,9 @@ function About({ onTab }) {
         {ABOUT.privacy}{' '}
         <button className="k-link" onClick={() => onTab('privacy')}>
           Privacy policy
+        </button>{' '}
+        <button type="button" className="k-link" data-consent-open>
+          Cookie settings
         </button>
       </p>
 

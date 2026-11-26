@@ -4,6 +4,7 @@ import Kalculator from './Kalculator.jsx';
 import './styles/fonts.css';
 import './styles/app.css';
 import './styles/account.css';
+import ConsentBar from './components/ConsentBar.tsx';
 
 // Top-level error boundary: a bad render (e.g. a malformed AST state) would
 // otherwise white-screen the whole app. Catch it and offer a Reset, which
@@ -70,6 +71,7 @@ class ErrorBoundary extends React.Component {
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ErrorBoundary />
+    <ConsentBar />
   </React.StrictMode>,
 );
 
