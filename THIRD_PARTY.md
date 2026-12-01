@@ -29,14 +29,69 @@ Installed from Fontsource packages and served from the app itself, so no request
 | Google Analytics 4 | Visit statistics | [Google Analytics Terms of Service](https://marketingplatform.google.com/about/analytics/terms/us/) |
 | Google Identity Services and Google Drive API | Optional cloud save to the visitor's own Google Drive (app data folder) | [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy) |
 | Dropbox API | Optional cloud save to the visitor's own Dropbox | Dropbox's own terms for its API and accounts |
+| [European Central Bank](https://www.ecb.europa.eu) reference rates | Currency converter. A hardcoded snapshot from September 2026, not live | [ECB copyright notice](https://www.ecb.europa.eu/home/disclaimer/html/index.en.html): free use with the ECB cited as the source |
 
 ## Media
 
 | Item | Author or source | License | Changes |
 | --- | --- | --- | --- |
 | `public/icons/ui/paypal.svg`, `public/icons/ui/coffee.svg` | [Simple Icons](https://simpleicons.org) | CC0-1.0 | Path data unchanged |
+| `public/icons/ui/check.svg` | [Lucide](https://lucide.dev), which derives this icon from [Feather](https://feathericons.com) | ISC (Lucide), MIT (Feather icons) | Path data unchanged |
+| The other icons in `public/icons/ui/` | Original work by the author, drawn in a line-icon style | Not applicable | Not applicable |
 
 ## License texts
+
+<details>
+<summary>ISC License (Lucide)</summary>
+
+```
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+```
+
+</details>
+
+<details>
+<summary>MIT License (Feather icons)</summary>
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+</details>
 
 <details>
 <summary>Apache License 2.0</summary>
