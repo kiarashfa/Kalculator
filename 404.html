@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page not found · Kalculator</title>
+    <title>Not found · Kalculator</title>
+    <meta name="description" content="There is no page at this address. It may have moved." />
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#0a0a0f" />
     <!-- GitHub Pages serves this for a miss at any depth, so URLs here are
@@ -30,17 +31,17 @@
         justify-content: center;
         padding: 24px;
       }
-      .wrap {
+      .nf {
         text-align: center;
         max-width: 380px;
       }
-      .mark {
+      .nf-art {
         width: 72px;
         height: 72px;
         margin: 0 auto 28px;
         display: block;
       }
-      .code {
+      .nf-code {
         font-size: 13px;
         letter-spacing: 3px;
         text-transform: uppercase;
@@ -53,13 +54,13 @@
         color: #eee;
         margin-bottom: 10px;
       }
-      .wrap p {
+      .nf p {
         font-size: 13px;
         line-height: 1.6;
         color: #777;
         margin-bottom: 28px;
       }
-      .wrap a {
+      .nf a {
         display: inline-block;
         text-decoration: none;
         color: #fff;
@@ -69,7 +70,7 @@
         font-size: 14px;
         font-weight: 600;
       }
-      .legal {
+      .nf-legal {
         display: block;
         margin: 22px auto 0;
         border: 0;
@@ -84,14 +85,18 @@
     </style>
   </head>
   <body>
-    <div class="wrap">
-      <img class="mark" src="%BASE_URL%favicon.svg" alt="Kalculator" />
-      <div class="code">Error 404</div>
-      <h1>This one doesn't add up.</h1>
-      <p>There's no page at that address. It may have moved, or the link may have a typo in it.</p>
-      <a href="%BASE_URL%">Back to Kalculator</a>
-      <button type="button" class="legal" data-consent-open>Cookie settings</button>
-    </div>
+    <main class="nf">
+      <img class="nf-art" src="%BASE_URL%favicon.svg" alt="Kalculator" />
+      <div class="nf-text">
+        <div class="nf-code">Error 404</div>
+        <h1>This one doesn't add up.</h1>
+        <p>
+          There's no page at that address. It may have moved, or the link may have a typo in it.
+        </p>
+        <a href="%BASE_URL%">Back to Kalculator</a>
+        <button type="button" class="nf-legal" data-consent-open>Cookie settings</button>
+      </div>
+    </main>
     <div id="consent"></div>
     <script type="module" src="/src/notFound.jsx"></script>
   </body>
