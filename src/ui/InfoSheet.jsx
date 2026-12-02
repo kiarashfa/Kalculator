@@ -239,7 +239,7 @@ function About({ onTab }) {
   return (
     <div className="k-about">
       <div className="k-about-hero">
-        <img src={`${import.meta.env.BASE_URL}icons/favicon.svg`} alt="" width={56} height={56} />
+        <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={56} height={56} />
         <div>
           <h3>Kalculator</h3>
           <p>A calculator that writes math the way you do.</p>

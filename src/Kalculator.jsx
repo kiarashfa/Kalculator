@@ -1862,14 +1862,9 @@ export default function Kalculator() {
       <header className="k-header">
         <div className="k-brand">
           <button className="k-logo" onClick={() => openInfo('about')} title="About Kalculator">
-            {/* The brand mark is the favicon itself (public/icons/favicon.svg), served
+            {/* The brand mark is the favicon itself (public/favicon.svg), served
                 through BASE_URL so it resolves under the GitHub Pages sub-path. */}
-            <img
-              src={`${import.meta.env.BASE_URL}icons/favicon.svg`}
-              alt=""
-              width={28}
-              height={28}
-            />
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={28} height={28} />
             <span className="k-brand-name">Kalculator</span>
           </button>
           <button className="k-docchip" onClick={openDocsSheet} title="Documents">
