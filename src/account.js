@@ -12,8 +12,8 @@ import {
   describeMerge,
   saveFileName,
 } from './workspace.js';
-import { disconnect, sync } from './cloud.js';
-import { cloudState, unsaved, PROVIDERS } from './local.js';
+import { disconnect, sync } from './lib/cloud/index.ts';
+import { cloudState, unsaved, PROVIDERS } from './lib/cloud/state.ts';
 
 /** Creates or changes the profile (name and picture). Resolves to what is stored. */
 export async function updateProfile(patch) {

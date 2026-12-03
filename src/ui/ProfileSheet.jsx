@@ -12,9 +12,9 @@ import {
   disconnect,
   loadGoogle,
   sync,
-} from '../cloud.js';
+} from '../lib/cloud/index.ts';
 import { updateProfile, buildSaveFile, downloadText } from '../account.js';
-import { PROVIDERS } from '../local.js';
+import { PROVIDERS } from '../lib/cloud/state.ts';
 import { SAVE_EXT } from '../docs.js';
 
 // Profile and sign in. There are no passwords and no server: you "sign in" by

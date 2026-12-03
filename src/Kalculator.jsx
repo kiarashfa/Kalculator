@@ -32,7 +32,7 @@ import PagesSheet from './ui/PagesSheet.jsx';
 import ProfileSheet from './ui/ProfileSheet.jsx';
 import ProfileButton from './ui/ProfileButton.jsx';
 import * as Account from './account.js';
-import { startAutoSave, isDropboxReturn, finishDropbox } from './cloud.js';
+import { startAutoSave, isDropboxReturn, finishDropbox } from './lib/cloud/index.ts';
 import { isSaveData } from './workspace.js';
 import ContextMenu from './ui/ContextMenu.jsx';
 import { useToasts, Toasts } from './ui/Toasts.jsx';

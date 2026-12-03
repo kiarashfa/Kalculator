@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "test:e2e": "node --test e2e/*.e2e.mjs",
     "brand": "node scripts/brand/brand.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { profileMirror, cloudState, cloudDot, onLocalChange } from './local.js';
-import { syncStatus } from './cloud.js';
+import { profileMirror, onLocalChange } from './local.js';
+import { cloudState, cloudDot } from './lib/cloud/state.ts';
+import { syncStatus } from './lib/cloud/index.ts';
 
 // The visitor's profile and cloud state, re-read whenever either changes (here or in
 // another tab). Meant for the small components that show them: the header button and
@@ -10,7 +11,7 @@ const read = () => ({
   cloud: cloudState(),
   dot: cloudDot(),
   syncing: syncStatus().state === 'saving',
-  problem: syncStatus().message || '',
+  problem: syncStatus().error?.message || '',
 });
 
 export default function useAccount() {
