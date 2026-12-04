@@ -26,6 +26,8 @@ jobs:
 
       - run: npm ci
 
+      - run: npm run check
+
       - run: npm run build
         env:
           # Public OAuth client ids for cloud save (repository variables).

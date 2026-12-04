@@ -3,6 +3,9 @@
   "private": true,
   "version": "2.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -10,6 +13,7 @@
     "test": "node --test",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
     "brand": "node scripts/brand/brand.ts",
+    "check": "npm run format:check",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
