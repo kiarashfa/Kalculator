@@ -41,7 +41,7 @@ class ErrorBoundary extends React.Component {
         >
           <div style={{ fontSize: 32, opacity: 0.4 }}>⚠</div>
           <div style={{ fontSize: 14, color: '#eee' }}>Something went wrong.</div>
-          <div style={{ fontSize: 11, color: '#777', maxWidth: 320, wordBreak: 'break-word' }}>
+          <div style={{ fontSize: 11, color: '#7a7a7a', maxWidth: 320, wordBreak: 'break-word' }}>
             {String(this.state.error?.message || this.state.error)}
           </div>
           <button

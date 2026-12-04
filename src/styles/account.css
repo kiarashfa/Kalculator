@@ -164,7 +164,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #5d6070;
+  color: #777987;
   font: 600 10px var(--font-ui);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -179,7 +179,7 @@
 .k-hint {
   margin: 8px 0 0;
   font: 400 11.5px/1.55 var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
 }
 .k-hint.first {
   margin-top: 0;
@@ -217,7 +217,7 @@
 }
 .k-acct-who small {
   font: 400 11.5px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -277,7 +277,7 @@
 }
 .k-provider small {
   font: 400 11.5px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   overflow-wrap: anywhere;
 }
 .k-status {
@@ -338,7 +338,7 @@
 .k-label {
   margin: 12px 0 6px;
   font: 600 10px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }

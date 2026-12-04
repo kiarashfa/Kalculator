@@ -17,7 +17,7 @@
   --line: rgba(255, 255, 255, 0.06);
   --ink: #eceef4;
   --ink-2: #a3a7b7;
-  --ink-3: #6b6f80;
+  --ink-3: #7a7d8d;
   --ink-4: #3a3d4a;
   --accent: #f472b6; /* overridden per mode on .k-app */
   --m-num: #f1f2f6;
@@ -227,7 +227,7 @@ button:focus-visible {
   border-radius: 9px;
   cursor: pointer;
   background: transparent;
-  color: #6b6f80;
+  color: #7a7d8d;
   white-space: nowrap;
   font: 600 11px var(--font-ui);
   letter-spacing: 0.04em;
@@ -272,7 +272,7 @@ button:focus-visible {
 }
 .k-pop-title {
   font: 600 10px var(--font-ui);
-  color: #5d6070;
+  color: #777987;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   padding: 8px 10px 4px;
@@ -299,7 +299,7 @@ button:focus-visible {
   display: block;
   margin-top: 2px;
   font-size: 10.5px;
-  color: #6b6f80;
+  color: #7a7d8d;
   font-weight: 400;
 }
 .k-switch {
@@ -396,7 +396,7 @@ button:focus-visible {
   margin: auto 0;
   padding: 12px 8px 24px;
   text-align: center;
-  color: #4a4d5a;
+  color: #777a83;
   font-size: 12px;
   line-height: 1.8;
 }
@@ -407,7 +407,7 @@ button:focus-visible {
 }
 .k-empty kbd {
   font: inherit;
-  color: #6b6f80;
+  color: #7a7d8d;
   padding: 0 4px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 4px;
@@ -510,7 +510,7 @@ button:focus-visible {
 }
 .k-note {
   font-size: 11px;
-  color: #6b6f80;
+  color: #7a7d8d;
 }
 .k-fracchip {
   font: 600 11px var(--font-ui);
@@ -1330,7 +1330,7 @@ button:focus-visible {
 .k-sheet-head p {
   margin: 3px 0 0;
   font-size: 11.5px;
-  color: #6b6f80;
+  color: #7a7d8d;
 }
 .k-sheet-body {
   overflow-y: auto;
@@ -1419,7 +1419,7 @@ button:focus-visible {
   gap: 6px;
   margin: 0 0 8px;
   font: 600 10px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -1651,7 +1651,7 @@ kbd {
   text-align: left;
 }
 .k-doc-title .ic {
-  color: #6b6f80;
+  color: #7a7d8d;
 }
 .k-doc-title:hover {
   background: rgba(255, 255, 255, 0.05);
@@ -1669,7 +1669,7 @@ kbd {
 }
 .k-doc-meta {
   font: 400 11.5px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   padding-left: 28px;
 }
 .k-doc-actions {
@@ -1737,7 +1737,7 @@ kbd {
 .k-doc-rowmeta {
   flex: none;
   font: 400 11px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
 }
 .k-doc-more {
   width: 36px;
@@ -1747,7 +1747,7 @@ kbd {
 .k-doc-empty {
   margin: 8px 0 0;
   font-size: 12px;
-  color: #5d6070;
+  color: #777987;
   text-align: center;
 }
 
@@ -1789,7 +1789,7 @@ kbd {
   flex: none;
   width: 26px;
   font: 600 11px var(--font-ui);
-  color: #5d6070;
+  color: #777987;
   text-align: right;
   font-feature-settings: 'tnum';
 }
@@ -1885,7 +1885,7 @@ kbd {
   border: 0;
   padding: 0;
   min-width: 0;
-  color: #6b6f80;
+  color: #7a7d8d;
   font-weight: 500;
 }
 .ic-spacer {
@@ -2151,7 +2151,7 @@ kbd {
   transform: translate(-50%, -50%);
   margin: 0;
   font: 400 13px var(--font-ui);
-  color: #6b6f80;
+  color: #7a7d8d;
   text-align: center;
   padding: 0 20px;
 }

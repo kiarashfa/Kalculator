@@ -2014,7 +2014,7 @@ export default function Kalculator() {
                     {isEmpty && pageCount === 1 && (
                       <div className="k-empty">
                         <div className="k-empty-glyph">∑</div>
-                        <div style={{ color: '#5d6070' }}>
+                        <div style={{ color: '#777987' }}>
                           Type an expression · = shows the answer here
                         </div>
                         <div>CE starts a new page · ‹ › flip through them</div>
@@ -2026,7 +2026,7 @@ export default function Kalculator() {
                     {entries.length === 0 && isEmpty && (
                       <div className="k-empty">
                         <div className="k-empty-glyph">∑</div>
-                        <div style={{ color: '#5d6070' }}>Type an expression to get started</div>
+                        <div style={{ color: '#777987' }}>Type an expression to get started</div>
                         <div>
                           ÷ fractions · ^ exponents · √ roots · <kbd>←</kbd>
                           <kbd>→</kbd> move

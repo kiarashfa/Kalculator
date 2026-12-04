@@ -14,3 +14,5 @@ dist/
 
 # Internal specs & decisions (not published)
 internal/
+tests/e2e/.results/
+tests/e2e/.report/

@@ -772,7 +772,7 @@ export function CurrencyPanel() {
         overflowY: 'auto',
       }}
     >
-      <div style={{ textAlign: 'center', fontSize: 10, color: '#777' }}>
+      <div style={{ textAlign: 'center', fontSize: 10, color: '#7a7a7a' }}>
         ⚠ Approximate offline rates · as of {CURRENCY_RATES_DATE} · not live
       </div>
       <div
