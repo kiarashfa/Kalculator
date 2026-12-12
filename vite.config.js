@@ -3,8 +3,9 @@ import react from '@vitejs/plugin-react';
 import { PRIVACY } from './src/privacy.js';
 
 // The deployed origin + base path. This is the ONE place either is written down:
-// index.html gets it via %SITE_URL% below, and robots.txt / sitemap-index.xml are
-// generated from it, so a domain or repo rename is a single-line edit here.
+// index.html gets it via %SITE_URL% below, and scripts/make-sitemap.mjs writes robots.txt and
+// sitemap-index.xml after the build from the canonical link in the built index.html, so a domain
+// or repo rename is a single-line edit here.
 const BASE = '/Kalculator/';
 const ORIGIN = 'https://kiarashfa.github.io';
 const SITE_URL = ORIGIN + BASE;
@@ -39,8 +40,7 @@ const PRIVACY_HTML =
   ).join('') +
   '</main>';
 
-// Emits robots.txt and sitemap-index.xml into the build with real, base-aware URLs,
-// rather than shipping hand-written files that go stale.
+// Fills the %TOKEN% placeholders in index.html and 404.html.
 function seoFiles() {
   return {
     name: 'kalculator-seo-files',
@@ -49,24 +49,6 @@ function seoFiles() {
         .replaceAll('%SITE_URL%', SITE_URL)
         .replaceAll('%BASE_URL%', BASE)
         .replaceAll('%PRIVACY_HTML%', PRIVACY_HTML),
-    generateBundle() {
-      const lastmod = new Date().toISOString().slice(0, 10);
-      this.emitFile({
-        type: 'asset',
-        fileName: 'robots.txt',
-        source: `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap-index.xml\n`,
-      });
-      this.emitFile({
-        type: 'asset',
-        fileName: 'sitemap-index.xml',
-        source:
-          `<?xml version="1.0" encoding="UTF-8"?>\n` +
-          `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-          `  <url>\n    <loc>${SITE_URL}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
-          `    <changefreq>monthly</changefreq>\n    <priority>1.0</priority>\n  </url>\n` +
-          `</urlset>\n`,
-      });
-    },
   };
 }
 

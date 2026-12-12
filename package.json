@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && npm run build:sitemap",
+    "build:sitemap": "node scripts/make-sitemap.mjs dist",
     "preview": "vite preview",
     "test": "node --test",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
