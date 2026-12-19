@@ -1972,6 +1972,7 @@ export default function Kalculator() {
               label="Thousands separators"
               hint="1,234,567 instead of 1234567"
             />
+            <div data-install-slot />
           </div>
         </>
       )}

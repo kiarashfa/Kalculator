@@ -5,6 +5,8 @@ import './styles/fonts.css';
 import './styles/app.css';
 import './styles/account.css';
 import ConsentBar from './components/ConsentBar.tsx';
+import { initPwa } from './lib/pwa.ts';
+import './styles/pwa.css';
 
 // Top-level error boundary: a bad render (e.g. a malformed AST state) would
 // otherwise white-screen the whole app. Catch it and offer a Reset, which
@@ -75,12 +77,5 @@ ReactDOM.createRoot(document.getElementById('root')).render(
   </React.StrictMode>,
 );
 
-// PWA: register the service worker for offline use. Production only, so it
-// never interferes with the Vite dev server / HMR. BASE_URL keeps it correct
-// under the GitHub Pages sub-path (/Kalculator/).
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  const base = import.meta.env.BASE_URL;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {});
-  });
-}
+// Installable app and offline use: registers the service worker (production only).
+initPwa({ base: import.meta.env.BASE_URL, enabled: import.meta.env.PROD });
