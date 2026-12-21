@@ -60,8 +60,8 @@ function Logo({ provider }) {
 }
 
 const HOME = {
-  google: 'A hidden app folder in your Drive. Kalculator sees only its own file.',
-  dropbox: "Kalculator's own app folder in your Dropbox.",
+  google: 'One small save file kept in your own Google Drive.',
+  dropbox: 'One small save file kept in your own Dropbox.',
 };
 const ORDER = ['google', 'dropbox'].filter((p) => AVAILABLE[p]);
 
@@ -163,8 +163,8 @@ export default function ProfileSheet({ onClose, onFile, onSignOut, onPrivacy, to
         ? `${where} needs you to sign in again.`
         : dot === 'pending'
           ? 'Changes are waiting to be saved.'
-          : cloud.savedAt
-            ? `Saved to ${where} · ${ago(cloud.savedAt)}`
+          : (cloud.syncedAt ?? cloud.savedAt)
+            ? `Saved to ${where} · ${ago(cloud.syncedAt ?? cloud.savedAt)}`
             : `Connected to ${where}.`;
 
   const filePicker = (
