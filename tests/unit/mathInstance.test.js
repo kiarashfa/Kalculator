@@ -4,12 +4,12 @@
 // if mathjs isn't installed (the instance can't be built without it).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createMathEngine } from '../src/mathjsEngine.js';
+import { createMathEngine } from '../../src/mathjsEngine.js';
 
 let math = null,
   mathFrac = null;
 try {
-  ({ math, mathFrac } = await import('../src/mathInstance.js'));
+  ({ math, mathFrac } = await import('../../src/mathInstance.js'));
 } catch {
   /* mathjs not installed in this sandbox */
 }

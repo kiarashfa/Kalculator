@@ -2,9 +2,9 @@
 // untrusted input, and what a merge keeps, takes and drops.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkSeq, toExpr } from '../src/mathAst.js';
-import { parseText } from '../src/mathParse.js';
-import { newDoc, newPage } from '../src/docs.js';
+import { mkSeq, toExpr } from '../../src/mathAst.js';
+import { parseText } from '../../src/mathParse.js';
+import { newDoc, newPage } from '../../src/docs.js';
 import {
   serializeWorkspace,
   parseWorkspace,
@@ -16,7 +16,7 @@ import {
   saveFileName,
   PICTURE_MAX,
   MAX_REMOVED,
-} from '../src/workspace.js';
+} from '../../src/workspace.js';
 
 const PIC = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA==';
 const docWith = (name, text, updatedAt) => {

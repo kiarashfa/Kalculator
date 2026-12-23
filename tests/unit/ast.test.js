@@ -10,7 +10,7 @@ import {
   extractPrecedingOperand,
   toMathjs,
   findParentOf,
-} from '../src/mathAst.js';
+} from '../../src/mathAst.js';
 
 const chars = (s) => s.split('').map(mkChar);
 const valStr = (nodes) => nodes.map((n) => n.value).join('');

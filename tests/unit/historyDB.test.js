@@ -4,7 +4,7 @@
 // persistence is verified in a browser.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadHistory, saveHistory, clearHistory } from '../src/historyDB.js';
+import { loadHistory, saveHistory, clearHistory } from '../../src/historyDB.js';
 
 test('loadHistory returns [] when IndexedDB is unavailable', async () => {
   assert.deepEqual(await loadHistory(), []);

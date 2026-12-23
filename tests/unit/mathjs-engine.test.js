@@ -1,11 +1,11 @@
 // Tests for the math.js-backed engine. Loads math.js from the installed
 // `mathjs` package when present (CI / dev), and otherwise from a vendored
-// browser bundle at test/.vendor/mathjs.cjs (sandboxes without node_modules).
+// browser bundle at tests/unit/.vendor/mathjs.cjs (sandboxes without node_modules).
 // If neither is available the tests skip rather than fail.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { createMathEngine } from '../src/mathjsEngine.js';
+import { createMathEngine } from '../../src/mathjsEngine.js';
 
 let math = null;
 try {
@@ -22,7 +22,9 @@ if (!math) {
     /* unavailable — tests below will skip */
   }
 }
-const SKIP = math ? false : 'math.js unavailable (no node_modules and no test/.vendor bundle)';
+const SKIP = math
+  ? false
+  : 'math.js unavailable (no node_modules and no tests/unit/.vendor bundle)';
 const E = math ? createMathEngine(math) : null;
 
 // Core arithmetic / function coverage: expression → expected value.

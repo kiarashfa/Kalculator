@@ -7,7 +7,7 @@ import {
   formatRoot,
   bracketRoots,
   looksPeriodic,
-} from '../src/polysolve.js';
+} from '../../src/polysolve.js';
 
 const rootStr = (coeffs) => solvePolyCoeffs(coeffs).roots.map(formatRoot).join(', ');
 

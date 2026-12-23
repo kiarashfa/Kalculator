@@ -1,7 +1,7 @@
 // Pure numerical calculus tests (no math.js / DOM).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { derivative, integrate } from '../src/calculus.js';
+import { derivative, integrate } from '../../src/calculus.js';
 
 const near = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} ≈ ${b}`);
 

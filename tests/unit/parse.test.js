@@ -3,8 +3,8 @@
 // (parseText) reproduces the same expression, so formatting survives.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkSeq, toExpr, toText, toLatex, toMathjs } from '../src/mathAst.js';
-import { parseText } from '../src/mathParse.js';
+import { mkSeq, toExpr, toText, toLatex, toMathjs } from '../../src/mathAst.js';
+import { parseText } from '../../src/mathParse.js';
 import {
   typeChar,
   insertStruct,
@@ -12,8 +12,8 @@ import {
   openParen,
   closeParen,
   moveRight,
-} from '../src/mathEdit.js';
-import { FUNC_NAMES } from '../src/mathAst.js';
+} from '../../src/mathEdit.js';
+import { FUNC_NAMES } from '../../src/mathAst.js';
 
 const expr = (text) => toExpr(mkSeq(parseText(text)));
 

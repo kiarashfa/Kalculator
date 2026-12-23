@@ -3,7 +3,7 @@
 // string (and, where it matters, the caret) — no React/DOM involved.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkSeq, toExpr, findSeq, cloneTree } from '../src/mathAst.js';
+import { mkSeq, toExpr, findSeq, cloneTree } from '../../src/mathAst.js';
 import {
   insertChar,
   typeChar,
@@ -24,7 +24,7 @@ import {
   insertText,
   wrapAll,
   enclosingNode,
-} from '../src/mathEdit.js';
+} from '../../src/mathEdit.js';
 
 const FUNCS = ['sin', 'cos', 'tan', 'asin', 'ln', 'log', 'log2', 'abs', 'exp', 'cbrt'];
 
@@ -213,7 +213,7 @@ test('cloneTree deep-copies with fresh ids', () => {
 });
 
 // ─── Selection ──────────────────────────────────────────────────────────────
-import { selectionRange, selStep, rangeNodes, deleteRange, wrapRange } from '../src/mathEdit.js';
+import { selectionRange, selStep, rangeNodes, deleteRange, wrapRange } from '../../src/mathEdit.js';
 
 // select `n` steps left from the end of what `keys` typed (Shift+← n times)
 function selectLeft(keys, n) {

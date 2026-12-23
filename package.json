@@ -11,7 +11,7 @@
     "build": "vite build && npm run build:sitemap && npm run build:offline",
     "build:sitemap": "node scripts/make-sitemap.mjs dist",
     "preview": "vite preview",
-    "test": "node --test",
+    "test": "node --test \"tests/unit/**/*.test.js\"",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
     "brand": "node scripts/brand/brand.ts",
     "check": "npm run format:check",

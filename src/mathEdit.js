@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════════
 // EDITING OPERATIONS on the structural math tree (pure — no React/DOM; see
-// test/edit.test.js). The caret is `cur = { seqId, pos }`: an index between
+// tests/unit/edit.test.js). The caret is `cur = { seqId, pos }`: an index between
 // the children of the seq with that id. Every op takes (root, cur), mutates the
 // tree in place when it edits, and returns the new caret.
 //

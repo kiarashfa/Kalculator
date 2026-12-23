@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// DOCUMENTS & PAGES (pure — no React/DOM/storage; see test/docs.test.js)
+// DOCUMENTS & PAGES (pure — no React/DOM/storage; see tests/unit/docs.test.js)
 // A document is a named workspace of up to MAX_PAGES pages. Each page holds
 // one calculation: its expression tree, the mode it belongs to, and `out`, the
 // result of its last "=". Both display layouts use the same data: "Pages"

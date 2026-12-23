@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// STRUCTURAL MATH TREE  (pure, no React/DOM — Node-testable; see test/ast.test.js)
+// STRUCTURAL MATH TREE  (pure, no React/DOM — Node-testable; see tests/unit/ast.test.js)
 // Nodes: {id, type, ...}
 // "seq"   → children[]          (sequence of nodes)
 // "char"  → value               (single character/token)

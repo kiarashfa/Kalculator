@@ -1,7 +1,7 @@
 // Pure base-conversion tests (BigInt, no math.js / DOM).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseInBase, formatBases } from '../src/baseConvert.js';
+import { parseInBase, formatBases } from '../../src/baseConvert.js';
 
 test('parseInBase reads each base', () => {
   assert.equal(parseInBase('255', 10), 255n);

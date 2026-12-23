@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// PLAIN TEXT → STRUCTURAL TREE (pure; see test/parse.test.js)
+// PLAIN TEXT → STRUCTURAL TREE (pure; see tests/unit/parse.test.js)
 // The inverse of toText(): what the app copies pastes back with its structure —
 //   "2^3" → 2³ · "(1+2)/3" → a fraction · "√(2)" / "sqrt(2)" → a root ·
 //   "sin(x)" → a function · "x²" → x² · "1/2/3" → nested fractions.

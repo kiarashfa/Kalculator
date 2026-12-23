@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// The save file (pure — no React/DOM/storage; see test/workspace.test.js).
+// The save file (pure — no React/DOM/storage; see tests/unit/workspace.test.js).
 // There are no accounts: a save file holds everything that is "you" (the
 // profile and every document) and opening one is how you sign in. The same
 // data is what cloud save keeps in your own Google Drive or Dropbox.

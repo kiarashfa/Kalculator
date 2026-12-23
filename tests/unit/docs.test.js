@@ -2,8 +2,8 @@
 // untrusted input, migration of the old history, naming.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkSeq, toExpr } from '../src/mathAst.js';
-import { parseText } from '../src/mathParse.js';
+import { mkSeq, toExpr } from '../../src/mathAst.js';
+import { parseText } from '../../src/mathParse.js';
 import {
   MAX_PAGES,
   newDoc,
@@ -17,7 +17,7 @@ import {
   uniqueName,
   cleanName,
   fileNameFor,
-} from '../src/docs.js';
+} from '../../src/docs.js';
 
 function pageWith(text, out) {
   const p = newPage('calc');

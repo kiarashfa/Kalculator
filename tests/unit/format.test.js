@@ -2,8 +2,8 @@
 // the app's own curated math.js instance (src/mathInstance.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { math, mathFrac } from '../src/mathInstance.js';
-import { createMathEngine } from '../src/mathjsEngine.js';
+import { math, mathFrac } from '../../src/mathInstance.js';
+import { createMathEngine } from '../../src/mathjsEngine.js';
 
 const E = createMathEngine(math, mathFrac);
 const withFormat = (opts, fn) => {
