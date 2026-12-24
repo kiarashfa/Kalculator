@@ -1861,11 +1861,18 @@ export default function Kalculator() {
       {/* Header: brand · document · mode switcher · settings/help */}
       <header className="k-header">
         <div className="k-brand">
-          <button className="k-logo" onClick={() => openInfo('about')} title="About Kalculator">
-            {/* The brand mark is the favicon itself (public/favicon.svg), served
-                through BASE_URL so it resolves under the GitHub Pages sub-path. */}
-            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={28} height={28} />
-            <span className="k-brand-name">Kalculator</span>
+          <button
+            className="k-logo"
+            onClick={() => openInfo('about')}
+            title="About Kalculator"
+            aria-label="Kalculator, about"
+          >
+            {/* The favicon stands for the K. The other letters are outlines in
+                wordmark.svg, drawn to match it, and take the color of the text. */}
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width={27} height={27} />
+            <svg className="k-wordmark" viewBox="0 -760 3796 800" aria-hidden="true">
+              <use href={`${import.meta.env.BASE_URL}wordmark.svg#word`} />
+            </svg>
           </button>
           <button className="k-docchip" onClick={openDocsSheet} title="Documents">
             <Icon name="file" size={14} />
