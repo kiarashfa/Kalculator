@@ -53,16 +53,38 @@ test('installing is a quiet row at the end of the settings panel, set in the pan
   await expect(row).toBeHidden();
 });
 
-test('the install row is not there until the browser offers installing', async ({ page }) => {
+test('the install row is not there until the browser offers installing', async ({
+  page,
+  isMobile,
+  browserName,
+}) => {
+  test.skip(isMobile && browserName === 'webkit', 'an iPhone has its own way, tested below');
   await page.goto('./');
   await page.getByTitle('Settings').click();
   await expect(page.locator('.k-pop')).toBeVisible();
   await expect(page.locator('[data-install]')).toHaveCount(0);
 });
 
+test('on an iPhone the install row says how to add the app to the Home Screen', async ({
+  page,
+  isMobile,
+  browserName,
+}) => {
+  test.skip(!isMobile || browserName !== 'webkit', 'only an iPhone installs through Share');
+  await page.goto('./');
+  await page.getByTitle('Settings').click();
+  await page.locator('.k-pop [data-install]').click();
+  await expect(page.locator('.k-pop [data-install-hint]')).toHaveText(
+    'Tap the Share button, then Add to Home Screen.',
+  );
+  await expect(page.locator('.k-pop [data-install-hint]')).toBeVisible();
+});
+
 test('on a wide screen the update note sits over the typing pane, not the keypad', async ({
   page,
+  isMobile,
 }) => {
+  test.skip(isMobile, 'the phone layout is tested below');
   await page.goto('./');
   await showUpdate(page);
   const box = await page.locator('[data-update]').boundingBox();

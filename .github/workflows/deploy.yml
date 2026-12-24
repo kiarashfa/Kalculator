@@ -37,8 +37,14 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
           DROPBOX_APP_KEY: ${{ vars.DROPBOX_APP_KEY }}
 
+      # Chrome comes with the runner; only WebKit, the engine of Safari, is installed.
+      - name: Install WebKit
+        run: npx playwright install --with-deps webkit
+
       - name: Browser tests
         run: npm run test:e2e
+        env:
+          E2E_BROWSERS: mobile-webkit
 
       - uses: actions/upload-artifact@v7
         if: failure()
